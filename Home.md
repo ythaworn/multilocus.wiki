@@ -1,1 +1,1 @@
-multilocus wiki
+[Tutorial](https://github.com/ythaworn/multilocus/wiki/Tutotial)
