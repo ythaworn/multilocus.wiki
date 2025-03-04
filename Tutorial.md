@@ -67,12 +67,10 @@ rm data.tar.gz script.tar.gz
 
 # get raw data
 mkdir -p data/fastq
-cd data/fastq
 for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034; do
-  wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/fastq/${s}_1.fastq.gz
-  wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/fastq/${s}_2.fastq.gz
+  wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/fastq/${s}_1.fastq.gz -P data/fastq
+  wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/fastq/${s}_2.fastq.gz -P data/fastq
 done
-cd ..
 ```
 
 Edit paths and parameters in `script/run.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
