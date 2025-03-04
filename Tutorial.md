@@ -5,14 +5,6 @@ Three main steps:
 2. Genotyping
 3. Converting genotypes to multilocus sequence alignments
 
-## Read mapping
-
-
-## Genotyping
-
-
-## Converting genotypes to multilocus sequence alignments
-
 
 # Dataset
 
@@ -57,15 +49,27 @@ Total input file size is about 160M.
 
 # Running the pipeline
 
+Create a target directory:
+
 ```sh
-$ git clone https://github.com/ythaworn/multilocus.git
-$ cd multilocus/script
+mkdir multilocus
+cd multilocus
+```
+
+Obtain data files and scripts:
+```sh
+wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/data.tar.gz .
+wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/script.tar.gz .
+
+tar xzf data.tar.gz
+tar xzf script.tar.gz
 ```
 
 Edit paths and parameters in `run.sh` in `script/`. This is a wrapper to scripts that perform different steps in the pipeline. Then run it. 
 
 ```sh
-$ ./run.sh
+cd script
+./run.sh
 ```
 
 This should take less than 10 minutes to finish. The output size is about 250M.
