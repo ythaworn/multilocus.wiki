@@ -73,7 +73,7 @@ for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034
 done
 ```
 
-Edit paths and parameters in `script/run.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
+__Edit paths and parameters__ in `script/run.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
 
 Then run it. 
 
