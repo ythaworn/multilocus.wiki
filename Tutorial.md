@@ -49,14 +49,14 @@ Total input file size is about 160M.
 
 # Running the pipeline
 
-Create a target directory:
+1. Create a target directory, e.g.
 
 ```sh
 mkdir multilocus
 cd multilocus
 ```
 
-Obtain data files and scripts:
+2. Obtain data files and scripts:
 ```sh
 wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/data.tar.gz .
 wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/script.tar.gz .
@@ -73,9 +73,9 @@ for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034
 done
 ```
 
-__Edit paths and parameters__ in `script/run.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
+3. __Edit paths and parameters__ in `script/run.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
 
-Then run it. 
+4. Run it!
 
 ```sh
 ./run.sh
