@@ -78,7 +78,7 @@ done
 4. Run it!
 
 ```sh
-./run.sh
+script/run.sh
 ```
 
 This should take less than 10 minutes to finish. The output size is about 250M.
