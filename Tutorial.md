@@ -19,7 +19,7 @@ For the purpose of this tutorial, the raw sequencing reads (fastq) and reference
 
 # Inputs
 
-- short reads: `data/fastq/<sample_id>_{1,2}.fastq.gz`
+- short reads: `fastq/<sample_id>_{1,2}.fastq.gz`
 - reference genome: `data/ref/`
   * sequence: `AatrE4c2Lp1M.fa`; `CM027234.1` is the name of chromosome 2L
   * annotation: `AatrE4c2Lp1M.gff`
@@ -63,12 +63,23 @@ wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/script.tar.gz .
 
 tar xzf data.tar.gz
 tar xzf script.tar.gz
+rm data.tar.gz script.tar.gz
+
+# get raw data
+mkdir -p data/fastq
+cd data/fastq
+for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034; do
+  wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/fastq/${s}_1.fastq.gz
+  wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/fastq/${s}_2.fastq.gz
+done
+cd ..
 ```
 
-Edit paths and parameters in `run.sh` in `script/`. This is a wrapper to scripts that perform different steps in the pipeline. Then run it. 
+Edit paths and parameters in `script/run.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
+
+Then run it. 
 
 ```sh
-cd script
 ./run.sh
 ```
 
