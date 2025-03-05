@@ -58,8 +58,8 @@ cd multilocus
 
 2. Obtain data files and scripts:
 ```sh
-wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/data.tar.gz .
-wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/script.tar.gz .
+wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/data.tar.gz
+wget https://github.com/ythaworn/multilocus/raw/refs/heads/main/script.tar.gz
 
 tar xzf data.tar.gz
 tar xzf script.tar.gz
@@ -87,7 +87,7 @@ This should take less than 10 minutes to finish. The output size is about 250M.
 # Outputs
 
 All outputs are in `out/`. This contains multiple directories.
-- Multilocus data are in `dset`, subdirectory `4.multilocus_f50`. There is one file for each type of genomic regions (coding/intron/noncoding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome. For example, all coding loci in scaffold CM027234.1 (the only one in this example; it's chromosome 2L) using minDP of 20 are in `dset/AatrE4c2Lp1M.coding.100.1000000.2000/4.multilocus_f50/minDP20/AatrE4c2Lp1M.coding.100.1000000.2000_CM027234.1.txt`
+- Multilocus data are in `multilocus/`. There is one file for each type of genomic regions (e.g. coding, intron, noncoding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome. For example, all coding loci in scaffold CM027234.1 (the only one in this example; it's chromosome 2L) using minDP of 20 are in `out/multilocus/minDP20/AatrE4c2Lp1M.coding.100.1000000.2000_CM027234.1.txt`
 
 - Other directories contain intermediate files which can be deleted if no longer needed.
   * Read mapping (step 1) generates `bam` and `depth`
