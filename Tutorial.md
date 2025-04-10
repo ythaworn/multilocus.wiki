@@ -5,6 +5,7 @@ Three main steps:
 2. Genotyping
 3. Converting genotypes to multilocus sequence alignments
 
+See these [slides](https://drive.google.com/file/d/1p65HHKWLQIcJF4rro_ZjGyG42lf90UEx/view?usp=sharing) for more detail.
 
 # Dataset
 
