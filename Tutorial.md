@@ -80,7 +80,7 @@ for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034
 done
 ```
 
-3. __Edit paths and parameters__ in `script/multilocus.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
+3. __Edit paths and parameters__ in `script/multilocus.sh`. Open this file in a text editor and set `wd` to the working directory. Feel free to change other parameters. 
 
 4. Run it!
 
