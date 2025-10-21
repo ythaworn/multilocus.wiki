@@ -80,7 +80,7 @@ for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034
 done
 ```
 
-3. __Edit paths and parameters__ in `script/run.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
+3. __Edit paths and parameters__ in `script/multilocus.sh`. This is a wrapper to scripts that perform different steps in the pipeline. 
 
 4. Run it!
 
@@ -94,7 +94,7 @@ This should take less than 10 minutes to finish. The output size is about 250M.
 # Outputs
 
 All outputs are in `out/`. This contains multiple directories.
-- Multilocus data are in `multilocus/`. There is one file for each type of genomic regions (e.g. coding, intron, noncoding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome. For example, all coding loci in scaffold CM027234.1 (the only one in this example; it's chromosome 2L) using minDP of 20 are in `out/multilocus/minDP20/AatrE4c2Lp1M.coding.100.1000000.2000_CM027234.1.txt`
+- Multilocus data are in `output/`. There is one file for each type of genomic regions (e.g. coding, intron, noncoding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome. For example, all coding loci in scaffold CM027234.1 (the only one in this example; it's chromosome 2L) using minDP of 20 are in `out/multilocus/minDP20/AatrE4c2Lp1M.coding.100.1000000.2000_CM027234.1.txt`
 
 - Other directories contain intermediate files which can be deleted if no longer needed.
   * Read mapping (step 1) generates `bam` and `depth`
