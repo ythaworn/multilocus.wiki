@@ -45,6 +45,12 @@ persiensis
 artemievi
 ```
 
+- Optional: Information for grouping loci into blocks: `block_info.txt` containing two columns: 1) number of loci per block and 2) minimum size of the last block
+```
+50  20
+100 40
+```
+
 Total input file size is about 160M.
 
 
