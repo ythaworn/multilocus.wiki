@@ -95,3 +95,5 @@ All outputs are in `out/`. This contains multiple directories.
   * Genotyping (step 2) generates `vcf`
   * `mask` contains read depth masks used during conversion of genotypes to sequences, using files in `depth` as inputs
   * `loci` contains individual loci from each population in `vcf` and `fasta` formats
+
+Example output can be downloaded [here](https://liveuclac-my.sharepoint.com/:u:/g/personal/zcbtfu5_ucl_ac_uk/Edl8fs29AGREuCQldTUc4fABusw-KbS50Tf-yBHOqLWluw?e=HpTNts).
