@@ -56,7 +56,7 @@ Total input file size is about 160M.
 
 # Running the pipeline
 
-1. Create a target directory, e.g.
+1. Create a working directory, e.g.
 
 ```sh
 mkdir multilocus
@@ -72,7 +72,7 @@ tar xzf data.tar.gz
 tar xzf script.tar.gz
 rm data.tar.gz script.tar.gz
 
-# get raw data
+# genome sequencing data
 mkdir -p data/fastq
 for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034; do
   wget "https://github.com/ythaworn/multilocus/raw/refs/heads/main/fastq/${s}_1.fastq.gz" -P data/fastq
@@ -80,7 +80,7 @@ for s in SRR15646844 SRR15646845 SRR20493030 SRR20493031 SRR20493032 SRR20493034
 done
 ```
 
-3. __Edit paths and parameters__ in `script/multilocus.sh`. Open this file in a text editor and set `wd` to the working directory. Feel free to change other parameters. 
+3. __Edit paths and parameters__ in `script/multilocus.sh`. Open this file in a text editor such as `vi` or `nano`. Look for the line `wd="PATH/to/working-directory"` and replace `PATH/to/working-directory` with the path to the working directory, for example, an output from `pwd`. Feel free to explore and change other parameters, such as the number of CPUs and filtering parameters like `minDP` for minimum read depth for genotype calls (needs to be an even number).
 
 4. Run it!
 
@@ -88,18 +88,25 @@ done
 script/multilocus.sh
 ```
 
-This should take less than 10 minutes to finish. The output size is about 250M.
+This should take less than 10 minutes to finish. The output size is about 250M. 
+
+Screen outputs from commands are redirected to `log.txt`. This is useful for checking when things go wrong.
 
 
 # Outputs
 
 All outputs are in `out/`. This contains multiple directories.
-- Multilocus data are in `output/`. There is one file for each type of genomic regions (e.g. coding, intron, noncoding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome. For example, all coding loci in scaffold CM027234.1 (the only one in this example; it's chromosome 2L) using minDP of 20 are in `out/multilocus/minDP20/AatrE4c2Lp1M.coding.100.1000000.2000_CM027234.1.txt`
+- Final multilocus alignments are in `output` directory. There is one file for each type of genomic regions (e.g. coding, intron, noncoding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome. 
+
+For example, all coding loci in scaffold CM027234.1 (the only one in this example; it's chromosome 2L) using minDP of 20 are in `out/output/multilocus/minDP20/AatrE4c2Lp1M.coding.100.1000000.2000_CM027234.1.txt`
+
+If blocking option was selected (`makeblock=true`), with a list of block sizes specified in `data/block_info.txt`, there will be additional directories such as `multilocus_block50`, where loci are groups into blocks of 50 loci along the scaffold/chromosome.
 
 - Other directories contain intermediate files which can be deleted if no longer needed.
   * Read mapping (step 1) generates `bam` and `depth`
   * Genotyping (step 2) generates `vcf`
   * `mask` contains read depth masks used during conversion of genotypes to sequences, using files in `depth` as inputs
-  * `loci` contains individual loci from each population in `vcf` and `fasta` formats
+  * `loci` contains individual loci for each population in `vcf` and `fasta` formats
+  * `dset` contains combined data from all populations
 
 Example output can be downloaded [here](https://liveuclac-my.sharepoint.com/:u:/g/personal/zcbtfu5_ucl_ac_uk/Edl8fs29AGREuCQldTUc4fABusw-KbS50Tf-yBHOqLWluw?e=HpTNts).
