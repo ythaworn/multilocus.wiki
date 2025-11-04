@@ -5,7 +5,7 @@ Three main steps:
 2. Genotyping
 3. Converting genotypes to multilocus sequence alignments
 
-See these [slides](https://drive.google.com/file/d/1p65HHKWLQIcJF4rro_ZjGyG42lf90UEx/view?usp=sharing) for more detail.
+See these [slides](https://liveuclac-my.sharepoint.com/:b:/g/personal/zcbtfu5_ucl_ac_uk/ESEvWkyLhcJKr8W20rWcF7YBFqTvBBm0oM1CaMd1Lrgb5Q?e=5CRZNZ) for more detail.
 
 # Dataset
 
@@ -26,7 +26,7 @@ For the purpose of this tutorial, the raw sequencing reads (fastq) and reference
   * annotation: `AatrE4c2Lp1M.gff`
   * repeats: `AatrE4c2Lp1M.repeat.bed`
   * ploidy file: `AatrE4c2Lp1M.ploidy.txt`
-- sample information (sample id, sex, population label): `data/sample.txt`
+- sample information (sample id, sex, population label): `data/sample.txt` (space-delimited)
 ```
 SRR15646844  F  freeborni
 SRR15646845  F  freeborni
@@ -45,7 +45,7 @@ persiensis
 artemievi
 ```
 
-- Optional: Information for grouping loci into blocks: `block_info.txt` containing two columns: 1) number of loci per block and 2) minimum size of the last block
+- Optional: Information for grouping loci into blocks: `block_info.txt` containing two space-delimited columns: 1) number of loci per block and 2) minimum size of the last block. For example, `50 20` means blocks of size 50 loci, with the last block having at least 20 loci.
 ```
 50  20
 100 40
@@ -95,8 +95,8 @@ Screen outputs from commands are redirected to `log.txt`. This is useful for che
 
 # Outputs
 
-All outputs are in `out/`. This contains multiple directories.
-- Final multilocus alignments are in `output` directory. There is one file for each type of genomic regions (e.g. coding, intron, noncoding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome. 
+All outputs are in `out`, which contains multiple directories.
+- Final multilocus alignments are in the `output` directory. There is one file for each type of genomic regions (e.g. coding, intron, non-coding), each minimum read depth cutoff (minDP) and each scaffold/chromosome of the reference genome.
 
 For example, all coding loci in scaffold CM027234.1 (the only one in this example; it's chromosome 2L) using minDP of 20 are in `out/output/multilocus/minDP20/AatrE4c2Lp1M.coding.100.1000000.2000_CM027234.1.txt`
 
@@ -109,4 +109,4 @@ If blocking option was selected (`makeblock=true`), with a list of block sizes s
   * `loci` contains individual loci for each population in `vcf` and `fasta` formats
   * `dset` contains combined data from all populations
 
-Example output can be downloaded [here](https://liveuclac-my.sharepoint.com/:u:/g/personal/zcbtfu5_ucl_ac_uk/Edl8fs29AGREuCQldTUc4fABusw-KbS50Tf-yBHOqLWluw?e=HpTNts).
+Example output can be downloaded [here](https://liveuclac-my.sharepoint.com/:u:/g/personal/zcbtfu5_ucl_ac_uk/Edl8fs29AGREuCQldTUc4fABusw-KbS50Tf-yBHOqLWluw?e=dTxkVC).
